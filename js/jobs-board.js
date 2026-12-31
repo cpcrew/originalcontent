@@ -4,6 +4,12 @@ const import_react = { default: React, ...React };
 const CITY_KEYS = { ny: "New York", la: "Los Angeles", both: "All" };
 function sharedCity() { try { return CITY_KEYS[localStorage.getItem("cp-city")] || "All"; } catch (e) { return "All"; } }
 function shareCity(v) { const k = Object.keys(CITY_KEYS).find((x) => CITY_KEYS[x] === v); if (k) try { localStorage.setItem("cp-city", k); } catch (e) {} }
+const HOME_CITIES = ["New York", "Los Angeles"];
+function homeCities(place) {
+  if (/remote \(california\)|remote,\s*(los angeles|based in the los angeles area)/.test(place)) return ["Los Angeles"];
+  if (/remote \(us east coast\)/.test(place)) return ["New York"];
+  return HOME_CITIES;
+}
 
 var THEME = {
     name: "Call Sheet (Print)",
@@ -268,6 +274,8 @@ var THEME = {
     }
     if (/\bremote \(us\)/.test(s) || /\bremote \(california\)/.test(s) || /\bremote \(us east coast\)/.test(s) || /\bus \(office days not stated\)/.test(s) || /\b(us remote|us remote eligible)\b/.test(s) || /\bremote \(company in\b/.test(s) || /^us$/.test(s) || /\bremote,\s*(los angeles|based in the los angeles area)\b/.test(s)) {
       matched.push("Remote (US)");
+      if (s.includes("remote"))
+        homeCities(s).forEach((c) => matched.includes(c) || matched.push(c));
     }
     const otherCities = [
       [/\bsan francisco\b/, "San Francisco"],
@@ -419,7 +427,7 @@ var THEME = {
     const chosenNames = [
       tile && tile.name,
       level !== "All" && (LEVEL_NAMES[level] || level),
-      city !== "All" && (CITY_NAMES[city] || city),
+      city !== "All" && (HOME_CITIES.includes(city) && office === "All" ? `${city} or US remote` : CITY_NAMES[city] || city),
       office !== "All" && (OFFICE_NAMES[office] || office)
     ].filter(Boolean);
     return /* @__PURE__ */ import_react.default.createElement(
@@ -1185,7 +1193,7 @@ var THEME = {
             className: "text-[16px] leading-snug",
             style: { color: "#555555" }
           },
-          checkedDatesSummary.latest && /* @__PURE__ */ import_react.default.createElement("span", { "data-canvas-id": "header-checked-summary" }, `last updated ${formatDateDisplay(checkedDatesSummary.latest)}`)
+          checkedDatesSummary.latest && /* @__PURE__ */ import_react.default.createElement("span", { "data-canvas-id": "header-checked-summary" }, `last updated ${formatDateDisplay(checkedDatesSummary.latest)}. Ads over 45 days old are left out.`)
         ))
       ), /* @__PURE__ */ import_react.default.createElement("div", { "data-canvas-id": "main-content", className: "w-full" }, /* @__PURE__ */ import_react.default.createElement(
         FilterPanel,
