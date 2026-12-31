@@ -3,3 +3,10 @@
 #jobs-note p{margin:16px 0 0;padding:12px 16px;border:2px solid var(--cs-ink);font-weight:700}
 .jobs-wait{max-width:var(--cs-width);margin:0 auto;padding:40px var(--cs-side);font:16px/1.5 var(--cs-font);min-height:60vh}
 .jobs-wait a{color:inherit;font-weight:700}
+/* Phones: one Filters button in front of the three menus. */
+.filters-btn{display:none}
+@media(max-width:639px){
+  .filters-btn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0 12px;border:2px solid #0a0a0a;background:#fff;color:#0a0a0a;font:700 16px/1.25 var(--cs-font);cursor:pointer}
+  .filters-btn span{font-size:20px}
+  #filter-menus[data-open=false]{display:none}
+}
