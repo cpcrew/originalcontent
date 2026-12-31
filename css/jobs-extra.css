@@ -1,0 +1,5 @@
+/* Only what the job board needs around it: the saved-copy notice and the loading line. */
+#jobs-note{max-width:var(--cs-width);margin:0 auto;padding:0 var(--cs-side);font:16px/1.5 var(--cs-font)}
+#jobs-note p{margin:16px 0 0;padding:12px 16px;border:2px solid var(--cs-ink);font-weight:700}
+.jobs-wait{max-width:var(--cs-width);margin:0 auto;padding:40px var(--cs-side);font:16px/1.5 var(--cs-font);min-height:60vh}
+.jobs-wait a{color:inherit;font-weight:700}
