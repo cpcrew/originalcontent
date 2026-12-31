@@ -69,3 +69,8 @@ body{font-size:16px}
 @media(max-width:760px){.sheet .hd .cityset{gap:0 20px}}
 /* On phones the line under a card name wraps instead of being cut off. */
 @media(max-width:760px){.sheet summary{height:auto;min-height:88px;padding-top:14px;padding-bottom:14px}.sheet summary .n{white-space:normal}}
+/* Main buttons and form boxes match the job list: square, 16px, 48px high, 2px black line. */
+.sheet .crewgo a.main,.sheet .asst .acts button{min-height:48px;padding:0 20px;border:2px solid var(--cs-ink);border-radius:0;background:var(--cs-ink);color:#fff;font-size:16px;font-weight:700}
+.sheet .asst .acts button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.sheet .asst :is(input,select,textarea){border:2px solid var(--cs-ink);border-radius:0;padding:10px 12px;color:var(--cs-ink)}
+.sheet .asst :is(input,select){min-height:48px}
