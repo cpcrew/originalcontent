@@ -74,8 +74,7 @@ leads();pos();draw();
   if (["ny", "la", "both"].indexOf(city) < 0) city = "both";
   var press = function (box, attr, value) { box.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset[attr] === value)); }); };
   function draw() {
-    // Los Angeles has a short list, so all of it shows unless someone picks a kind.
-    var shown = kind || (city === "la" ? "all" : "film");
+    var shown = kind || "all";
     document.getElementById("newyork").hidden = city === "la";
     document.getElementById("leadpart").hidden = city === "la";
     document.getElementById("nynote").hidden = city === "la";

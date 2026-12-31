@@ -1,6 +1,9 @@
 // The job board, as tested on 30 December 2026. Built from source/board-original.html by source/build.py.
 var JobBoard = (function () {
 const import_react = { default: React, ...React };
+const CITY_KEYS = { ny: "New York", la: "Los Angeles", both: "All" };
+function sharedCity() { try { return CITY_KEYS[localStorage.getItem("cp-city")] || "All"; } catch (e) { return "All"; } }
+function shareCity(v) { const k = Object.keys(CITY_KEYS).find((x) => CITY_KEYS[x] === v); if (k) try { localStorage.setItem("cp-city", k); } catch (e) {} }
 
 var THEME = {
     name: "Call Sheet (Print)",
@@ -411,6 +414,8 @@ var THEME = {
   function FilterPanel({ total, field, level, city, office, fieldCounts, levelCounts, cityCounts, officeCounts, levels, cities, offices, onField, onLevel, onCity, onOffice, onClear }) {
     const tile = FIELD_TILES.find((t) => t.value === field);
     const ink = tile ? tile.ink : "#0A0A0A";
+    const [open, setOpen] = (0, import_react.useState)(false);
+    const inMenus = [level, city, office].filter((v) => v !== "All").length;
     const chosenNames = [
       tile && tile.name,
       level !== "All" && (LEVEL_NAMES[level] || level),
@@ -456,7 +461,8 @@ var THEME = {
           /* @__PURE__ */ import_react.default.createElement("span", { "data-canvas-id": `filter-tile-${slug(t.value)}-count`, className: "text-[18px] md:text-[36px] font-bold leading-none shrink-0" }, formatCount(count))
         );
       }))),
-      /* @__PURE__ */ import_react.default.createElement("div", { "data-canvas-id": "filter-panel-menus", className: "grid grid-cols-2 sm:grid-cols-3 gap-2" }, /* @__PURE__ */ import_react.default.createElement(
+      import_react.default.createElement("button", { type: "button", className: `filters-btn ${FOCUS_RING}`, "aria-expanded": open, "aria-controls": "filter-menus", onClick: () => setOpen(!open), style: { borderColor: ink, outlineColor: ink } }, inMenus ? `Filters (${inMenus})` : "Filters", import_react.default.createElement("span", { "aria-hidden": "true" }, open ? "\u2013" : "+")),
+      /* @__PURE__ */ import_react.default.createElement("div", { id: "filter-menus", "data-open": open, "data-canvas-id": "filter-panel-menus", className: "grid grid-cols-2 sm:grid-cols-3 gap-2" }, /* @__PURE__ */ import_react.default.createElement(
         FilterMenu,
         {
           label: "Level",
@@ -515,7 +521,7 @@ var THEME = {
     const [selectedLevel, setSelectedLevel] = (0, import_react.useState)("All");
     const [selectedChangeType, setSelectedChangeType] = (0, import_react.useState)("All");
     const [selectedChangeDate, setSelectedChangeDate] = (0, import_react.useState)("All");
-    const [selectedCity, setSelectedCity] = (0, import_react.useState)("All");
+    const [selectedCity, setSelectedCity] = (0, import_react.useState)(sharedCity);
     const [selectedWorkMode, setSelectedWorkMode] = (0, import_react.useState)("All");
     const [hideOlder45, setHideOlder45] = (0, import_react.useState)(false);
     const [payListedOnly, setPayListedOnly] = (0, import_react.useState)(false);
@@ -1028,6 +1034,7 @@ var THEME = {
     };
     const clearAllFilters = () => {
       var _a2;
+      shareCity("All");
       setSearchQuery("");
       setSelectedGroup("All");
       setSelectedLevel("All");
@@ -1205,6 +1212,7 @@ var THEME = {
           },
           onCity: (v) => {
             setSelectedCity(v);
+            shareCity(v);
             setVisibleCount(BATCH_SIZE);
           },
           onOffice: (v) => {
