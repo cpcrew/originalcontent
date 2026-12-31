@@ -91,3 +91,6 @@ body{font-size:16px}
 .crewform[hidden]{display:none}
 #crewmsg{margin:16px 0 0;font-weight:700}#crewmsg:empty{display:none}
 @media(max-width:760px){.crewform .pair{grid-template-columns:minmax(0,1fr)}.sheet :is(.chips,.asst .tasks){gap:0 20px}}
+/* The most urgent help, in view before any card is opened. */
+.sheet .first{max-width:none;margin:12px 0 20px;font-size:16px;line-height:1.5}
+.sheet .first a{color:inherit}
