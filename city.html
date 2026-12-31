@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your city | Call Sheet</title>
+<meta name="description" content="Film, music, art, talks, classes and deadlines in New York and Los Angeles.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/city.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="cs-skip" href="#main">Skip to content</a>
+<header class="cs-top"><div class="cs-in"><a class="cs-name" href="index.html">Call Sheet</a><nav class="cs-menu" aria-label="Main"><a href="jobs.html"><span>Jobs</span></a><a href="guide.html"><span>Career guide</span></a><a href="city.html" aria-current="page"><span>Your city</span></a></nav></div></header>
+<main class="page" id="main" tabindex="-1">
+<div class="cityhd"><h1>Your city</h1><div class="opts" id="city" role="group" aria-label="Choose your city"><button type="button" data-v="ny" aria-pressed="false">New York</button><button type="button" data-v="la" aria-pressed="false">Los Angeles</button><button type="button" data-v="both" aria-pressed="true">Anywhere</button></div></div>
+<div id="leadpart">
+<div id="leads" role="group" tabindex="0" aria-label="Lead picks"></div>
+<div class="turn"><span class="mid" id="pos"></span><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></div>
+</div>
+<section id="local" aria-labelledby="localname">
+<div class="parthd"><h2 class="part" id="localname">Screenings, classes and deadlines</h2><div class="opts" id="localkind" role="group" aria-label="Kind of listing"><button type="button" data-p="all" aria-pressed="false">All</button><button type="button" data-p="film" aria-pressed="false">Film</button><button type="button" data-p="music" aria-pressed="false">Music and audio</button><button type="button" data-p="learn" aria-pressed="false">Learning</button><button type="button" data-p="write" aria-pressed="false">Writing</button><button type="button" data-p="give" aria-pressed="false">Volunteer</button></div></div>
+<ul>
+<li class="row" data-kind="film" data-city="ny"><span class="w">19 Jan</span><div class="body"><a href="https://morganprouse.substack.com/p/december-newsletter-d9c">Sips &amp; Motion Pics</a><span class="m">Film and TV mixer, Fresh Salt, 146 Beekman St, 7pm</span></div><span class="place">New York</span></li>
+<li class="row" data-kind="film" data-city="ny"><span class="w"></span><div class="body"><a href="https://www.spectacletheater.com/about/">Spectacle, Williamsburg</a><span class="m">Cult and overlooked films, $5</span></div><span class="place">New York</span></li>
+<li class="row" data-kind="film" data-city="ny"><span class="w"></span><div class="body"><a href="https://uniondocs.org/about/">UnionDocs, Ridgewood</a><span class="m">Documentary screenings, about $10–12</span></div><span class="place">New York</span></li>
+<li class="row" data-kind="film" data-city="la"><span class="w">22 Jan</span><div class="body"><a href="https://newsroom.ucla.edu/releases/ucla-film-television-archive-presents-free-winter-2027-programs">UCLA Film &amp; Television Archive</a><span class="m">Free winter season opens</span></div><span class="place">Los Angeles</span></li>
+<li class="row" data-kind="film" data-city="la"><span class="w"></span><div class="body"><a href="https://www.lafilmforum.org/volunteer/">Los Angeles Filmforum</a><span class="m">Experimental film; volunteers get in free</span></div><span class="place">Los Angeles</span></li>
+<li class="row" data-kind="music" data-city="ny"><span class="w">20 Jan</span><div class="body"><a href="https://bricartsmedia.org/class/field-audio-equipment-certification/">BRIC field audio certification</a><span class="m">Lavs, booms and recorders; $25. Brooklyn residents only. Take the 12 Jan orientation first</span></div><span class="place">New York</span></li>
+<li class="row" data-kind="music" data-city="ny"><span class="w">23–25 Feb</span><div class="body"><a href="https://podnews.net/press-release/on-air-fest-10-2">On Air Fest</a><span class="m">Audio festival, Brooklyn</span></div><span class="place">New York</span></li>
+<li class="row" data-kind="music" data-city="ny"><span class="w"></span><div class="body"><a href="https://www.bklynlibrary.org/icstudio">Brooklyn Public Library studio</a><span class="m">Vocal booth, Pro Tools, Logic; free with a card</span></div><span class="place">New York</span></li>
+<li class="row" data-kind="music" data-city="la"><span class="w"></span><div class="body"><a href="https://www.lapl.org/labs/octavia-lab">Octavia Lab, Central Library</a><span class="m">Podcast, music and edit rooms; free with a card</span></div><span class="place">Los Angeles</span></li>
+<li class="row" data-kind="music" data-city="la"><span class="w"></span><div class="body"><a href="https://burbanklibrary.org/spark">Burbank Library Spark!</a><span class="m">Sound booth, Pro Tools, Ableton</span></div><span class="place">Los Angeles</span></li>
+<li class="row" data-kind="learn" data-city="ny"><span class="w">12 Jan</span><div class="body"><a href="https://bricartsmedia.org/class/media-orientation/">BRIC community media orientation</a><span class="m">Online, free</span></div><span class="place">New York</span></li>
+<li class="row" data-kind="learn" data-city="ny"><span class="w">16 Jan</span><div class="body"><a href="https://bronxnet.org/producer-resources">BronxNet</a><span class="m">Free intro class for new producers, online</span></div><span class="place">New York</span></li>
+<li class="row" data-kind="learn" data-city="la"><span class="w"></span><div class="body"><a href="https://lacountylibrary.org/lights-camera-access/">LA County Library, Lights, Camera, Access</a><span class="m">Free six-week camera, sound and editing course. Winter sign-up isn&#x27;t open yet</span></div><span class="place">Los Angeles</span></li>
+<li class="row" data-kind="learn" data-city="la"><span class="w"></span><div class="body"><a href="https://pasadenamedia.org/create">Pasadena Media</a><span class="m">Classes and crew spots, free membership</span></div><span class="place">Los Angeles</span></li>
+<li class="row" data-kind="write" data-city="ny"><span class="w">19 Jan</span><div class="body"><a href="https://www.bklynlibrary.org/calendar/writing-prompt-forum-library-for-arts-culture-20270119-0600pm">Writing Prompt Forum, Library for Arts &amp; Culture</a><span class="m">Timed prompts, register first</span></div><span class="place">New York</span></li>
+<li class="row" data-kind="write" data-city="ny"><span class="w"></span><div class="body"><a href="https://www.bklynlibrary.org/node/829171">DUMBO Writes, Brooklyn Public Library</a><span class="m">Drop-in, Thursdays 12:30</span></div><span class="place">New York</span></li>
+<li class="row" data-kind="write" data-city="la"><span class="w"></span><div class="body"><a href="https://www.beyondbaroque.org/workshops#free-workshops">Beyond Baroque</a><span class="m">Free weekly online workshops</span></div><span class="place">Los Angeles</span></li>
+<li class="row" data-kind="give" data-city="ny"><span class="w">15 Jan</span><div class="body"><a href="https://girlswritenow.org/meet-the-writers-waiting-for-a-mentor/">Girls Write Now</a><span class="m">Mentor applications due; 25 and over. Needs a writing sample and references</span></div><span class="place">New York</span></li>
+<li class="row" data-kind="give" data-city="ny"><span class="w">23 Jan</span><div class="body"><a href="https://826nyc.org/volunteer-us/">826NYC</a><span class="m">Volunteer orientation</span></div><span class="place">New York</span></li>
+<li class="row" data-kind="give" data-city="la"><span class="w"></span><div class="body"><a href="https://826la.org/volunteer/">826LA</a><span class="m">Tutoring, book covers and design</span></div><span class="place">Los Angeles</span></li>
+<li class="row" data-kind="give" data-city="la"><span class="w"></span><div class="body"><a href="https://foodforward.org/volunteer/">Food Forward</a><span class="m">Weekend farmers market gleans</span></div><span class="place">Los Angeles</span></li>
+</ul>
+<p class="note">The career guide has more near you: <a href="guide.html#make">studios, gear and volunteering</a>, and <a href="guide.html#care">classes, counseling and free museum days</a>.</p>
+</section>
+<section id="newyork" aria-labelledby="nyname">
+<div class="parthd"><h2 class="part" id="nyname">Things to do in New York</h2><div class="opts" id="kind" role="group" aria-label="Kind"></div></div>
+<div id="bar"><div class="opts" id="when" role="group" aria-label="When"></div><div class="opts"><button type="button" id="free" aria-pressed="false">Free only</button></div></div>
+<p id="count" role="status"></p>
+<div id="list"></div>
+<section id="hours"></section>
+</section>
+<footer><span id="nynote">Every New York pick comes from the venue's own listing or ticket page, checked on 22 December 2026 and again on 29 December. Some were read in full and the rest through search; each pick says which. Confirm before you travel. Saved picks stay on this device. </span>Screenings, classes and deadlines were checked on 21 December 2026.</footer>
+</main>
+<script src="js/picks.js"></script>
+<script src="js/city.js"></script>
+</body>
+</html>
