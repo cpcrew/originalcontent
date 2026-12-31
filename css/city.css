@@ -71,3 +71,10 @@ h1{font-size:16px;font-weight:700}
 #local .note{color:var(--mid);margin:16px 0 0}
 [hidden]{display:none!important}
 @media(max-width:760px){.cityhd{padding:8px 0}.parthd{padding:8px 0 12px}#local .row{grid-template-columns:minmax(0,1fr) auto}#local .row .w:empty{display:none}#local .row .body{grid-column:1}#local .place{grid-column:2;grid-row:1/span 2}}
+/* A plus shows that a pick opens, like the job list. The second value keeps screen readers from reading it out. */
+#list summary{position:relative;padding-left:28px}
+#list summary::before{content:"+";content:"+" / "";position:absolute;left:0;top:0;font-size:20px;font-weight:700;line-height:23px}
+#list details[open] summary::before{content:"\2013";content:"\2013" / ""}
+#list .more{padding-left:28px}
+/* Space between the featured events, so the edge of the next one never shows. */
+#leads{gap:16px}
